@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniHap Automated Tests</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f5f5ff;
+    }
+    .pass { color: green; }
+    .fail { color: red; }
+    li { margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1>UniHap Automated Testing</h1>
+  <p>Testing important website features...</p>
+  <ul id="results"></ul>
+  <h2 id="summary"></h2>
+
+  <iframe id="app" src="index.html"
+          style="display:none"></iframe>
+
+  <script>
+    const iframe = document.getElementById("app");
+    const results = document.getElementById("results");
+    let passed = 0;
+    let failed = 0;
+
+    function test(name, condition) {
+      const item = document.createElement("li");
+      item.textContent = (condition ? "PASS: " : "FAIL: ") + name;
+      item.className = condition ? "pass" : "fail";
+      results.appendChild(item);
+
+      if (condition) passed++;
+      else failed++;
+    }
+
+    iframe.onload = function () {
+      try {
+        const doc = iframe.contentDocument;
+
+        test("Website loads successfully",
+             !!doc.querySelector("h1"));
+
+        const cards = doc.querySelectorAll(".mvp-card");
+        test("Event cards are displayed",
+             cards.length > 0);
+
+        const sports = doc.querySelector(
+          '[data-filter="sports"]'
+        );
+        sports.click();
+
+        const visibleCards = [...cards].filter(
+          card => card.style.display !== "none"
+        );
+
+        test("Sports filter works",
+             visibleCards.length > 0 &&
+             visibleCards.every(
+               card => card.dataset.category === "sports"
+             ));
+
+        const all = doc.querySelector(
+          '[data-filter="all"]'
+        );
+        all.click();
+
+        test("All events filter works",
+             [...cards].every(
+               card => card.style.display !== "none"
+             ));
+
+        const details = doc.querySelector(".details-btn");
+        details.click();
+
+        test("Event details button works",
+             details.closest(".mvp-card")
+                    .classList.contains("open"));
+
+        const assistant = doc.querySelector(
+          '[data-question="career"]'
+        );
+        assistant.click();
+
+        const response = doc.getElementById(
+          "assistant-response"
+        );
+
+        test("Guided assistant responds",
+             !response.hidden &&
+             response.textContent.includes("career"));
+
+      } catch (error) {
+        test("Test runner completed without errors", false);
+        console.error(error);
+      }
+
+      document.getElementById("summary").textContent =
+        `${passed} tests passed, ${failed} tests failed`;
+    };
+  </script>
+</body>
+</html>

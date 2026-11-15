@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="UniHap helps university students discover sports, career fairs, clubs, workshops, social events, and more—all in one personalized place." />
+  <title>UniHap — Never miss what's happening on campus</title>
+  <style>
+    :root{
+      --ink:#101828; --muted:#667085; --line:#e7e9f2; --bg:#fbfbfe;
+      --brand:#5b4df7; --brand2:#7c3aed; --cta:#ff6b35; --soft:#f2f0ff;
+      --white:#fff; --shadow:0 24px 70px rgba(31,24,91,.12);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+    a{text-decoration:none;color:inherit}
+    button,input{font:inherit}
+    .container{width:min(1140px,calc(100% - 40px));margin:auto}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:24px;font-weight:900;letter-spacing:-.8px}
+    .logo .hap{color:var(--brand)}
+    .nav-cta{padding:11px 17px;border:1px solid var(--line);border-radius:14px;background:white;font-weight:750}
+    .hero{position:relative;overflow:hidden;padding:54px 0 92px}
+    .hero:before{content:"";position:absolute;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(91,77,247,.16),rgba(91,77,247,0) 67%);right:-220px;top:-170px;pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:72px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid #ddd9ff;background:#f7f5ff;border-radius:999px;color:#4938d8;font-size:13px;font-weight:800}
+    h1{font-size:clamp(48px,6vw,74px);line-height:1.01;letter-spacing:-3.7px;margin:18px 0 20px;max-width:720px}
+    .hero p{font-size:19px;color:var(--muted);max-width:610px;margin:0 0 28px}
+    .signup{display:flex;gap:10px;max-width:560px;padding:7px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(16,24,40,.06)}
+    .signup input{min-width:0;flex:1;border:0;outline:0;padding:12px 13px;color:var(--ink);background:transparent}
+    .btn{border:0;border-radius:13px;background:var(--cta);color:white;padding:13px 20px;font-weight:850;cursor:pointer;box-shadow:0 9px 20px rgba(255,107,53,.23);transition:.2s}
+    .btn:hover{transform:translateY(-1px);filter:saturate(1.08)}
+    .micro{font-size:12px!important;color:#8a91a3!important;margin:10px 0 0 8px!important}
+    .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+    .chip{padding:8px 11px;background:white;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:#475467}
+    .phone-wrap{position:relative;display:grid;place-items:center;min-height:610px}
+    .float{position:absolute;background:white;border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 15px 45px rgba(24,19,70,.12);font-size:13px;font-weight:800;z-index:3}
+    .f1{left:-10px;top:115px}.f2{right:-15px;bottom:110px}
+    .phone{width:326px;background:#12131a;border-radius:44px;padding:10px;box-shadow:0 35px 85px rgba(26,19,90,.28);transform:rotate(2deg)}
+    .screen{background:#f7f7fb;border-radius:35px;min-height:600px;padding:20px 16px;overflow:hidden}
+    .status{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#344054}
+    .apphead{display:flex;justify-content:space-between;align-items:center;margin:18px 0 14px}
+    .apphead b{font-size:21px;letter-spacing:-.5px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e8e5ff}
+    .search{padding:11px 12px;border-radius:13px;background:white;border:1px solid #ececf3;color:#98a2b3;font-size:12px}
+    .feedchips{display:flex;gap:6px;overflow:hidden;margin:12px 0}.feedchips span{white-space:nowrap;background:white;border:1px solid #ececf3;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:750}.feedchips span:first-child{background:#5b4df7;color:white;border-color:#5b4df7}
+    .event{background:white;border:1px solid #ececf3;border-radius:17px;padding:13px;margin:10px 0;box-shadow:0 6px 18px rgba(16,24,40,.04)}
+    .eventtop{display:flex;gap:10px}.icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:#f3f1ff}.event b{font-size:13px;display:block}.event small{color:#7b8191;font-size:10px}.tag{display:inline-block;margin-top:8px;padding:4px 7px;border-radius:8px;background:#f7f5ff;color:#5b4df7;font-size:9px;font-weight:850}
+    section{padding:92px 0}
+    .section-kicker{font-size:13px;color:var(--brand);font-weight:900;text-transform:uppercase;letter-spacing:.12em}
+    h2{font-size:clamp(34px,4vw,50px);line-height:1.08;letter-spacing:-2px;margin:10px 0 16px}
+    .lead{font-size:18px;color:var(--muted);max-width:680px}
+    .problem{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .scatter{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .source-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .source{background:#fafafe;border:1px solid var(--line);padding:16px;border-radius:16px;font-weight:750;color:#475467}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+    .card{background:white;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 12px 36px rgba(16,24,40,.045)}
+    .card .bigicon{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:22px;margin-bottom:20px}
+    .card h3{font-size:19px;margin:0 0 8px}.card p{color:var(--muted);margin:0;font-size:14px}
+    .ai{background:#111225;color:white;overflow:hidden}
+    .ai .section-kicker{color:#bcb5ff}.ai .lead{color:#b9bdd0}
+    .ai-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+    .chat{background:#1a1c33;border:1px solid #30324c;border-radius:28px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+    .bubble{max-width:88%;padding:13px 15px;border-radius:17px;margin:11px 0;font-size:14px}
+    .user{margin-left:auto;background:#5b4df7}.bot{background:#272941;color:#e9eaf2}
+    .bot strong{color:white}.ai-note{display:flex;gap:10px;align-items:center;color:#c8cada;font-size:13px;margin-top:18px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:48px}
+    .num{font-size:13px;font-weight:900;color:var(--brand);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);margin-bottom:16px}
+    .steps h3{margin:0 0 8px}.steps p{margin:0;color:var(--muted);font-size:14px}
+    .final{padding:90px 0}
+    .cta-box{background:linear-gradient(135deg,#5b4df7,#7c3aed);border-radius:32px;padding:62px 32px;text-align:center;color:white;box-shadow:var(--shadow)}
+    .cta-box h2{max-width:720px;margin:0 auto 12px}.cta-box p{color:#e7e4ff;margin:0 auto 28px}.cta-box .signup{margin:auto}.cta-box .micro{color:#d9d4ff!important}
+    footer{padding:34px 0 48px}.foot{display:flex;justify-content:space-between;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:30px;color:#7b8191;font-size:13px}.foot .logo{color:var(--ink);font-size:20px}
+    .success{display:none;padding:13px 16px;border-radius:14px;background:#ecfdf3;color:#067647;font-weight:800}
+    .signup.done input,.signup.done button{display:none}.signup.done .success{display:block;width:100%;text-align:center}
+    @media(max-width:900px){
+      .hero-grid,.scatter,.ai-grid{grid-template-columns:1fr;gap:42px}
+      .hero{padding-top:28px}.phone-wrap{min-height:570px}.f1{left:5%}.f2{right:4%}
+      .benefits,.steps{grid-template-columns:1fr}
+      .ai-grid>div:first-child{max-width:650px}
+    }
+    @media(max-width:600px){
+      .container{width:min(100% - 26px,1140px)}.nav{height:66px}.nav-cta{display:none}
+      h1{font-size:47px;letter-spacing:-2.6px}.hero p{font-size:17px}
+      .signup{flex-direction:column;border-radius:17px}.btn{width:100%}.phone{width:300px}.phone-wrap{min-height:590px}
+      .float{font-size:11px}.f1{left:0;top:80px}.f2{right:0;bottom:65px}
+      section{padding:70px 0}.source-grid{grid-template-columns:1fr}.cta-box{padding:48px 18px;border-radius:24px}
+      .foot{flex-direction:column;align-items:flex-start}
+    }
+
+    /* Functional MVP */
+    .mvp-events{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .filterbar{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+    .filter-btn{border:1px solid var(--line);background:white;color:#475467;padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+    .filter-btn.active{background:var(--brand);color:white;border-color:var(--brand)}
+    .event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .mvp-card{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 36px rgba(16,24,40,.045)}
+    .mvp-card .event-emoji{font-size:30px;margin-bottom:12px}
+    .mvp-card h3{margin:0 0 8px;font-size:19px}
+    .mvp-meta{color:var(--muted);font-size:14px;min-height:66px}
+    .mvp-category{display:inline-block;margin:12px 0;padding:5px 9px;border-radius:999px;background:var(--soft);color:var(--brand);font-size:11px;font-weight:900;text-transform:uppercase}
+    .details-btn{width:100%;border:0;border-radius:12px;background:var(--brand);color:white;padding:11px 14px;font-weight:850;cursor:pointer}
+    .event-details{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:#475467;font-size:14px}
+    .mvp-card.open .event-details{display:block}
+    .coming-soon{display:inline-block;margin-bottom:12px;padding:6px 10px;border-radius:999px;background:#272941;color:#d9d4ff;font-size:11px;font-weight:900;text-transform:uppercase}
+    @media(max-width:900px){.event-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.event-grid{grid-template-columns:1fr}}
+
+
+    /* Validated Learning #2: interactive guided assistant */
+    .assistant-controls{margin-top:18px}
+    .assistant-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .assistant-chip{background:#303451;color:white;border:1px solid #575b80;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:12px;font-weight:700}
+    .assistant-chip:hover,.assistant-chip:focus-visible{background:#5145d4}
+    .assistant-form{display:flex;gap:8px}
+    .assistant-form input{flex:1;min-width:0;background:#fff;border:1px solid #aaaeca;border-radius:12px;padding:12px;color:#101828}
+    .assistant-form button{background:#ff6b35;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer}
+    .assistant-response{margin-top:14px;background:#272941;border-radius:14px;padding:15px;color:#e9eaf2;line-height:1.65;white-space:pre-line}
+    .assistant-response[hidden]{display:none}
+    .assistant-disclaimer{font-size:12px;color:#b9bdd0;margin-top:12px}
+    @media(max-width:600px){.assistant-form{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav class="nav">
+      <a class="logo" href="#">Uni<span class="hap">Hap</span></a>
+      <a class="nav-cta" href="#events">Browse Events →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">✨ Built for BYU students first</div>
+          <h1>Never miss what's happening at BYU.</h1>
+          <p>Discover BYU sports, career fairs, clubs, devotionals, workshops, social events, service opportunities, and more—all in one personalized place.</p>
+          <a class="btn" href="#events" style="display:inline-block;">Browse BYU Events</a>
+          <p class="micro">Functional MVP • Browse, filter, and view event details.</p>
+          <div class="chips">
+            <span class="chip">🏀 Sports</span><span class="chip">💼 Careers</span><span class="chip">📚 Academic</span>
+            <span class="chip">🎙️ Devotionals</span><span class="chip">🎉 Social</span><span class="chip">🎭 Clubs</span><span class="chip">🤝 Service</span>
+          </div>
+        </div>
+
+        <div class="phone-wrap" aria-label="UniHap app preview">
+          <div class="float f1">🔥 Explore campus events</div>
+          <div class="float f2">✨ Picked for your interests</div>
+          <div class="phone">
+            <div class="screen">
+              <div class="status"><span>9:41</span><span>● ● ●</span></div>
+              <div class="apphead"><b>Good afternoon 👋</b><div class="avatar">🎓</div></div>
+              <div class="search">🔎 Ask what's happening...</div>
+              <div class="feedchips"><span>For You</span><span>Careers</span><span>Sports</span><span>Social</span></div>
+              <div class="event"><div class="eventtop"><div class="icon">💼</div><div><b>BYU Technology Career Fair</b><small>Tuesday • 11:00 AM<br>Wilkinson Student Center</small></div></div><span class="tag">CAREER</span></div>
+              <div class="event"><div class="eventtop"><div class="icon">⚽</div><div><b>BYU Men's Soccer</b><small>Friday • 7:00 PM<br>South Field</small></div></div><span class="tag">SPORTS</span></div>
+              <div class="event"><div class="eventtop"><div class="icon">🤖</div><div><b>AI & Emerging Tech Workshop</b><small>Thursday • 4:00 PM<br>Engineering Building</small></div></div><span class="tag">ACADEMIC</span></div>
+              <div class="event"><div class="eventtop"><div class="icon">🎉</div><div><b>BYU International Night</b><small>Saturday • 6:30 PM<br>Wilkinson Student Center</small></div></div><span class="tag">SOCIAL</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="mvp-events" id="events">
+      <div class="container">
+        <div class="section-kicker">Functional MVP</div>
+        <h2>Sample BYU events</h2>
+        <p class="lead">Explore historical sample campus events, filter by category, and open an event to see the details.</p>
+
+        <div class="filterbar" aria-label="Event categories">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="sports">Sports</button>
+          <button class="filter-btn" data-filter="career">Career</button>
+          <button class="filter-btn" data-filter="devotional">Devotionals</button>
+          <button class="filter-btn" data-filter="social">Social</button>
+        </div>
+
+        <div class="event-grid">
+          <article class="mvp-card" data-category="sports">
+            <div class="event-emoji">🏈</div><h3>BYU Football vs. Iowa State</h3>
+            <div class="mvp-meta">Friday, Oct. 9 • 8:15 PM MDT<br>LaVell Edwards Stadium</div>
+            <span class="mvp-category">Sports</span>
+            <button class="details-btn">View Details</button>
+            <div class="event-details"><strong>About:</strong> BYU hosts Iowa State in a Big 12 football matchup, moved to Friday night for a national ESPN broadcast.<br><br><strong>Location:</strong> LaVell Edwards Stadium, Provo<br><strong>Source:</strong> BYU Athletics</div>
+          </article>
+
+          <article class="mvp-card" data-category="social">
+            <div class="event-emoji">🤝</div><h3>IS Alumni Tailgate 2026</h3>
+            <div class="mvp-meta">Friday, Oct. 9 • 5:00–8:00 PM<br>TNRB West Parking Lot</div>
+            <span class="mvp-category">Social</span>
+            <button class="details-btn">View Details</button>
+            <div class="event-details"><strong>About:</strong> A free event for Information Systems alumni and students with food, networking, games, giveaways, photos with Cosmo, and an alumni-vs-student tug of war.<br><br><strong>Location:</strong> TNRB West Parking Lot<br><strong>Source:</strong> BYU Marriott School of Business</div>
+          </article>
+
+          <article class="mvp-card" data-category="devotional">
+            <div class="event-emoji">🎙️</div><h3>Devotional: Rebekka Matheson</h3>
+            <div class="mvp-meta">Tuesday, Oct. 13 • 11:05 AM<br>Marriott Center</div>
+            <span class="mvp-category">Devotional</span>
+            <button class="details-btn">View Details</button>
+            <div class="event-details"><strong>About:</strong> Weekly BYU devotional with Rebekka Matheson, associate professor and course director, BYU School of Medicine.<br><br><strong>Location:</strong> Marriott Center<br><strong>Source:</strong> BYU News</div>
+          </article>
+
+          <article class="mvp-card" data-category="sports">
+            <div class="event-emoji">⚽</div><h3>BYU Women's Soccer vs. Texas Tech</h3>
+            <div class="mvp-meta">Friday, Oct. 16 • Time TBA<br>South Field</div>
+            <span class="mvp-category">Sports</span>
+            <button class="details-btn">View Details</button>
+            <div class="event-details"><strong>About:</strong> BYU hosts Texas Tech in a Big 12 women's soccer match.<br><br><strong>Location:</strong> South Field, Provo<br><strong>Source:</strong> BYU Athletics</div>
+          </article>
+
+          <article class="mvp-card" data-category="sports">
+            <div class="event-emoji">🏈</div><h3>BYU Football vs. Notre Dame</h3>
+            <div class="mvp-meta">Saturday, Oct. 17 • Time TBA<br>LaVell Edwards Stadium</div>
+            <span class="mvp-category">Sports</span>
+            <button class="details-btn">View Details</button>
+            <div class="event-details"><strong>About:</strong> BYU hosts Notre Dame at home in one of the biggest games of the 2026 season.<br><br><strong>Location:</strong> LaVell Edwards Stadium, Provo<br><strong>Source:</strong> BYU Athletics</div>
+          </article>
+
+          <article class="mvp-card" data-category="devotional">
+            <div class="event-emoji">🎙️</div><h3>Devotional: Bishop L. Todd Budge</h3>
+            <div class="mvp-meta">Tuesday, Oct. 20 • 11:05 AM<br>Marriott Center</div>
+            <span class="mvp-category">Devotional</span>
+            <button class="details-btn">View Details</button>
+            <div class="event-details"><strong>About:</strong> BYU devotional with Bishop L. Todd Budge, First Counselor in the Presiding Bishopric.<br><br><strong>Location:</strong> Marriott Center<br><strong>Source:</strong> BYU News</div>
+          </article>
+
+          <article class="mvp-card" data-category="career">
+            <div class="event-emoji">💡</div><h3>Big Idea Competition: Final Event</h3>
+            <div class="mvp-meta">Friday, Oct. 23 • 2:30 PM<br>Wilkinson Center Varsity Theater</div>
+            <span class="mvp-category">Career</span>
+            <button class="details-btn">View Details</button>
+            <div class="event-details"><strong>About:</strong> The Top 20 student startup ideas pitch live for cash prizes. The audience votes on a $500 Crowd Choice award.<br><br><strong>Location:</strong> Varsity Theater, Wilkinson Student Center<br><strong>Source:</strong> BYU Rollins Center for Entrepreneurship &amp; Technology</div>
+          </article>
+
+          <article class="mvp-card" data-category="devotional">
+            <div class="event-emoji">🎙️</div><h3>Devotional: Elder Ronald A. Rasband</h3>
+            <div class="mvp-meta">Tuesday, Oct. 27 • 11:05 AM<br>Marriott Center</div>
+            <span class="mvp-category">Devotional</span>
+            <button class="details-btn">View Details</button>
+            <div class="event-details"><strong>About:</strong> BYU devotional with Elder Ronald A. Rasband of the Quorum of the Twelve Apostles.<br><br><strong>Location:</strong> Marriott Center<br><strong>Source:</strong> BYU News</div>
+          </article>
+        </div>
+        <p class="micro" style="margin-top:20px!important;">Historical sample events from October 2026, originally collected on October 7. These are not a live or upcoming event feed. Confirm future event details with official BYU sources.</p>
+      </div>
+    </section>
+
+    <section class="problem">
+      <div class="container scatter">
+        <div>
+          <div class="section-kicker">The problem</div>
+          <h2>BYU life shouldn't be this hard to find.</h2>
+          <p class="lead">Career fairs in your email. Games on Instagram. Club meetings in group chats. Devotionals and workshops on different university pages. Great BYU opportunities are everywhere—but finding them shouldn't require searching everywhere.</p>
+        </div>
+        <div class="source-grid">
+          <div class="source">✉️ University email</div><div class="source">📱 Instagram</div>
+          <div class="source">💬 Group chats</div><div class="source">🌐 BYU department sites</div>
+          <div class="source">📅 BYU calendars</div><div class="source">📌 Posters & flyers</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-kicker">UniHap for BYU</div>
+        <h2>One place for everything happening at BYU.</h2>
+        <p class="lead">Spend less time searching and more time showing up. UniHap brings BYU events and opportunities into one simple, personalized feed.</p>
+        <p style="margin-top:12px;font-size:14px;color:#7b8191;font-weight:700;">Starting at BYU. Built to grow to campuses everywhere.</p>
+        <div class="benefits">
+          <div class="card"><div class="bigicon">🧭</div><h3>Everything in one place</h3><p>Sports, devotionals, clubs, career events, workshops, service activities, social events, and more in one feed.</p></div>
+          <div class="card"><div class="bigicon">✨</div><h3>Personalized for you</h3><p>Choose your interests and see the events that actually matter to you.</p></div>
+          <div class="card"><div class="bigicon">🔔</div><h3>Never miss out</h3><p>Find events early, save what you love, and get reminders before they start.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai">
+      <div class="container ai-grid">
+        <div>
+          <span class="coming-soon">Interactive prototype — Guided responses, not live AI</span>
+          <div class="section-kicker">AI-powered discovery</div>
+          <h2>Just ask UniHap.</h2>
+          <p class="lead">Finding something to do at BYU should feel as easy as asking a friend. Try asking about events by interest. This test version matches your question to a small set of sample events; it does not use a live AI model or current event feeds.</p>
+          <div class="ai-note"><span>✦</span><span>From “free food tonight?” to “what BYU career events are happening this week?”</span></div>
+        </div>
+        <div class="chat">
+          <div class="bubble user">Anything fun happening tonight?</div>
+          <div class="bubble bot"><strong>Here are 3 events you might like:</strong><br><br>🏀 Basketball Game — 7 PM<br>🎵 Campus Concert — 8 PM<br>🍕 Entrepreneurship Social — 6:30 PM</div>
+          <div class="bubble user">Any tech career events this week?</div>
+          <div class="bubble bot">Yes! 💼 BYU Technology Career Fair is Tuesday at 11 AM, plus an AWS recruiting session Thursday at 4 PM.</div>
+          <div class="assistant-controls">
+            <div class="assistant-chips" aria-label="Suggested questions">
+              <button class="assistant-chip" type="button" data-question="sports">🏀 Sports</button>
+              <button class="assistant-chip" type="button" data-question="career">💼 Career</button>
+              <button class="assistant-chip" type="button" data-question="social">🎉 Social</button>
+              <button class="assistant-chip" type="button" data-question="free">🆓 Free events</button>
+            </div>
+            <form class="assistant-form" id="assistant-form">
+              <input id="assistant-input" aria-label="Ask about sample BYU events" placeholder="Ask about sports, career, social events..." maxlength="180" required />
+              <button type="submit">Ask</button>
+            </form>
+            <div id="assistant-response" class="assistant-response" role="status" aria-live="polite" hidden></div>
+            <p class="assistant-disclaimer">Demo only: Answers use the October 2026 sample event list, not live or upcoming events. Dates may be in the past. Always check official BYU sources.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-kicker">How it works</div>
+        <h2>From “what's happening at BYU?” to “I'm going.”</h2>
+        <div class="steps">
+          <div><div class="num">1</div><h3>Browse events</h3><p>See upcoming campus events together in one simple place.</p></div>
+          <div><div class="num">2</div><h3>Filter by category</h3><p>Choose Sports, Career, Devotionals, or Social to narrow the event list.</p></div>
+          <div><div class="num">3</div><h3>View details</h3><p>Open an event to see its date, time, location, and description.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="early-access">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Help test the UniHap MVP.</h2>
+          <p>Try browsing the sample events above and see whether finding BYU events in one place feels useful.</p>
+          <a class="btn" href="#events" style="display:inline-block;background:white;color:#5b4df7;">Test the Event Browser</a>
+          <p class="micro">MVP focus: event discovery, category filtering, and event details.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="foot">
+      <div><div class="logo">Uni<span class="hap">Hap</span></div><div>Everything happening at BYU. One place.</div></div>
+      <div>© 2026 UniHap · Independent student project<br><span style="font-size:11px;">Not affiliated with or endorsed by Brigham Young University.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const eventCards = document.querySelectorAll('.mvp-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        eventCards.forEach(card => {
+          card.style.display =
+            filter === 'all' || card.dataset.category === filter ? 'block' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll('.details-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.mvp-card');
+        card.classList.toggle('open');
+        button.textContent = card.classList.contains('open') ? 'Hide Details' : 'View Details';
+      });
+    });
+
+    // Guided, deterministic responses for user testing. No external API or live event data.
+    const sampleEvents = Array.from(document.querySelectorAll('.mvp-card')).map(card => ({
+      category: card.dataset.category,
+      name: card.querySelector('h3').textContent.trim(),
+      meta: card.querySelector('.mvp-meta').textContent.trim().replace(/\s+/g, ' '),
+      description: card.querySelector('.event-details').textContent.trim()
+    }));
+    const response = document.getElementById('assistant-response');
+    const assistantInput = document.getElementById('assistant-input');
+    const synonyms = {
+      sports: /sport|game|football|soccer|basketball|athletic|match/i,
+      career: /career|job|intern|work|startup|business|network|competition/i,
+      social: /social|fun|friend|party|meet|hang|tailgate/i,
+      devotional: /devotional|church|spiritual|faith|speaker/i,
+      free: /free|no cost|cheap|budget/i
+    };
+    function answerQuestion(question) {
+      const category = Object.keys(synonyms).find(key => synonyms[key].test(question));
+      if (!category) {
+        response.textContent = 'I can help explore sample Sports, Career, Social, or Devotional events. Try asking “Show me sports events” or use a suggested question. This demo cannot search live events.';
+      } else if (category === 'free') {
+        response.textContent = 'The sample list does not consistently record admission prices, so I cannot confirm which events are free. Try another category or check the official organizer’s page.';
+      } else {
+        const matches = sampleEvents.filter(event => event.category === category).slice(0, 3);
+        response.textContent = matches.length
+          ? `Here are ${matches.length} historical sample ${category} event(s):\n\n` + matches.map((event, index) => `${index + 1}. ${event.name}\n${event.meta}`).join('\n\n') + '\n\nThese are past sample events, not recommendations for tonight.'
+          : `No ${category} events are available in this small sample. Try another category.`;
+      }
+      response.hidden = false;
+    }
+    document.querySelectorAll('.assistant-chip').forEach(button => {
+      button.addEventListener('click', () => {
+        const question = button.dataset.question;
+        assistantInput.value = question;
+        answerQuestion(question);
+      });
+    });
+    document.getElementById('assistant-form').addEventListener('submit', event => {
+      event.preventDefault();
+      answerQuestion(assistantInput.value.trim());
+    });
+  </script>
+</body>
+</html>
